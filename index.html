@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Крутое Расписание</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon-512.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: background 0.5s ease;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .container {
+            background: rgba(30, 30, 40, 0.95);
+            color: #fff;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h1 {
+            font-size: 2em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .theme-toggle {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            font-size: 1em;
+            transition: transform 0.2s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+        }
+
+        .days {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .day-btn {
+            padding: 12px 20px;
+            border: 2px solid #667eea;
+            background: transparent;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            color: inherit;
+        }
+
+        body.dark-mode .day-btn {
+            border-color: #764ba2;
+        }
+
+        .day-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .schedule {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .lesson {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .lesson:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .lesson.current {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .lesson-info {
+            flex: 1;
+        }
+
+        .lesson-time {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .lesson-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .lesson-room {
+            font-size: 0.9em;
+            opacity: 0.85;
+        }
+
+        .edit-btn {
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .edit-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .add-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 15px;
+            color: white;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin-top: 20px;
+            transition: transform 0.2s ease;
+        }
+
+        .add-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        body.dark-mode .modal-content {
+            background: #2a2a3e;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1em;
+        }
+
+        body.dark-mode .modal-content input {
+            background: #1a1a2e;
+            border-color: #764ba2;
+            color: white;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .modal-buttons button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .save-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .cancel-btn {
+            background: #ddd;
+            color: #333;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.5em;
+            }
+            .lesson-name {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Моё Расписание</h1>
+            <button class="theme-toggle" onclick="toggleTheme()">🌙 Тёмная тема</button>
+        </div>
+
+        <div class="days" id="days"></div>
+        <div class="schedule" id="schedule"></div>
+        <button class="add-btn" onclick="openModal()">+ Добавить урок</button>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h2>Добавить урок</h2>
+            <input type="text" id="lessonName" placeholder="Название предмета">
+            <input type="text" id="lessonTime" placeholder="Время (например, 08:30 - 09:15)">
+            <input type="text" id="lessonRoom" placeholder="Кабинет">
+            <div class="modal-buttons">
+                <button class="cancel-btn" onclick="closeModal()">Отмена</button>
+                <button class="save-btn" onclick="saveLesson()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const daysOfWeek = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+        let currentDay = 0;
+        let schedule = JSON.parse(localStorage.getItem('schedule')) || {};
+
+        if (Object.keys(schedule).length === 0) {
+            schedule = {
+                0: [
+                    { name: 'Математика', time: '08:30 - 09:15', room: '204' },
+                    { name: 'Русский язык', time: '09:25 - 10:10', room: '301' },
+                    { name: 'История', time: '10:25 - 11:10', room: '210' }
+                ],
+                1: [
+                    { name: 'Физика', time: '08:30 - 09:15', room: '105' },
+                    { name: 'Английский', time: '09:25 - 10:10', room: '402' }
+                ],
+                2: [
+                    { name: 'Литература', time: '08:30 - 09:15', room: '301' },
+                    { name: 'Химия', time: '09:25 - 10:10', room: '108' }
+                ],
+                3: [
+                    { name: 'Биология', time: '08:30 - 09:15', room: '112' },
+                    { name: 'География', time: '09:25 - 10:10', room: '215' }
+                ],
+                4: [
+                    { name: 'Информатика', time: '08:30 - 09:15', room: '501' },
+                    { name: 'Физкультура', time: '09:25 - 10:10', room: 'Спортзал' }
+                ],
+                5: []
+            };
+        }
+
+        function initDays() {
+            const daysContainer = document.getElementById('days');
+            daysContainer.innerHTML = '';
+            daysOfWeek.forEach((day, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'day-btn' + (index === currentDay ? ' active' : '');
+                btn.textContent = day;
+                btn.onclick = () => selectDay(index);
+                daysContainer.appendChild(btn);
+            });
+        }
+
+        function selectDay(dayIndex) {
+            currentDay = dayIndex;
+            initDays();
+            renderSchedule();
+        }
+
+        function renderSchedule() {
+            const scheduleContainer = document.getElementById('schedule');
+            scheduleContainer.innerHTML = '';
+            
+            const dayLessons = schedule[currentDay] || [];
+            
+            if (dayLessons.length === 0) {
+                scheduleContainer.innerHTML = '<p style="text-align: center; padding: 40px; opacity: 0.6;">Нет уроков в этот день 🎉</p>';
+                return;
+            }
+
+            dayLessons.forEach((lesson, index) => {
+                const lessonDiv = document.createElement('div');
+                lessonDiv.className = 'lesson';
+                lessonDiv.innerHTML = `
+                    <div class="lesson-info">
+                        <div class="lesson-time">🕐 ${lesson.time}</div>
+                        <div class="lesson-name">${lesson.name}</div>
+                        <div class="lesson-room">📍 Кабинет ${lesson.room}</div>
+                    </div>
+                    <button class="edit-btn" onclick="deleteLesson(${index})">🗑️</button>
+                `;
+                scheduleContainer.appendChild(lessonDiv);
+            });
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const btn = document.querySelector('.theme-toggle');
+            btn.textContent = document.body.classList.contains('dark-mode') ? '☀️ Светлая тема' : '🌙 Тёмная тема';
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        }
+
+        function openModal() {
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            document.getElementById('lessonName').value = '';
+            document.getElementById('lessonTime').value = '';
+            document.getElementById('lessonRoom').value = '';
+        }
+
+        function saveLesson() {
+            const name = document.getElementById('lessonName').value;
+            const time = document.getElementById('lessonTime').value;
+            const room = document.getElementById('lessonRoom').value;
+
+            if (!name || !time || !room) {
+                alert('Заполни все поля!');
+                return;
+            }
+
+            if (!schedule[currentDay]) {
+                schedule[currentDay] = [];
+            }
+
+            schedule[currentDay].push({ name, time, room });
+            localStorage.setItem('schedule', JSON.stringify(schedule));
+            closeModal();
+            renderSchedule();
+        }
+
+        function deleteLesson(index) {
+            if (confirm('Удалить этот урок?')) {
+                schedule[currentDay].splice(index, 1);
+                localStorage.setItem('schedule', JSON.stringify(schedule));
+                renderSchedule();
+            }
+        }
+
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.querySelector('.theme-toggle').textContent = '☀️ Светлая тема';
+        }
+
+        initDays();
+        renderSchedule();
+    </script>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+</html>
