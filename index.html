@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Крутое Расписание</title>
+    <title>Неоновое Расписание</title>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#667eea">
+    <meta name="theme-color" content="#0a0a0a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="apple-touch-icon" href="icon-512.png">
@@ -18,32 +18,23 @@
         }
 
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #0a0a0a;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 20px;
-            transition: background 0.5s ease;
-        }
-
-        body.dark-mode {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
         }
 
         .container {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(10, 10, 10, 0.95);
+            border: 2px solid #ff00ff;
             border-radius: 20px;
             padding: 30px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.5),
+                        inset 0 0 30px rgba(255, 0, 255, 0.1);
             max-width: 900px;
             width: 100%;
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
-        }
-
-        body.dark-mode .container {
-            background: rgba(30, 30, 40, 0.95);
             color: #fff;
         }
 
@@ -58,25 +49,65 @@
 
         h1 {
             font-size: 2em;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff,
+                         0 0 20px #00ffff,
+                         0 0 30px #00ffff;
+            animation: neonFlicker 2s infinite alternate;
+        }
+
+        @keyframes neonFlicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.95; }
         }
 
         .theme-toggle {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border: none;
+            background: transparent;
+            border: 2px solid #39ff14;
             padding: 12px 24px;
             border-radius: 25px;
-            color: white;
+            color: #39ff14;
             cursor: pointer;
             font-size: 1em;
-            transition: transform 0.2s ease;
+            text-shadow: 0 0 10px #39ff14;
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.5);
+            transition: all 0.3s ease;
         }
 
         .theme-toggle:hover {
-            transform: scale(1.05);
+            background: rgba(57, 255, 20, 0.2);
+            box-shadow: 0 0 25px rgba(57, 255, 20, 0.8);
+        }
+
+        .status-bar {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #ff00ff;
+            padding: 15px 20px;
+            border-radius: 15px;
+            color: #fff;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.6);
+            animation: neonPulse 1.5s infinite;
+        }
+
+        @keyframes neonPulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 0, 255, 0.6); }
+            50% { box-shadow: 0 0 30px rgba(255, 0, 255, 0.9); }
+        }
+
+        .status-bar .current-lesson {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff;
+            margin-bottom: 5px;
+        }
+
+        .status-bar .timer {
+            font-size: 1.1em;
+            color: #39ff14;
+            text-shadow: 0 0 10px #39ff14;
         }
 
         .days {
@@ -89,24 +120,28 @@
 
         .day-btn {
             padding: 12px 20px;
-            border: 2px solid #667eea;
+            border: 2px solid #ff00ff;
             background: transparent;
             border-radius: 15px;
             cursor: pointer;
             font-size: 0.95em;
             transition: all 0.3s ease;
             white-space: nowrap;
-            color: inherit;
-        }
-
-        body.dark-mode .day-btn {
-            border-color: #764ba2;
+            color: #ff00ff;
+            text-shadow: 0 0 5px #ff00ff;
         }
 
         .day-btn.active {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background: rgba(255, 0, 255, 0.3);
+            color: #fff;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.8);
             transform: scale(1.05);
+        }
+
+        .day-btn.today {
+            border-color: #00ffff;
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff;
         }
 
         .schedule {
@@ -116,7 +151,8 @@
         }
 
         .lesson {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            background: rgba(10, 10, 10, 0.9);
+            border: 2px solid #ff3131;
             padding: 20px;
             border-radius: 15px;
             color: white;
@@ -125,6 +161,7 @@
             align-items: center;
             transition: all 0.3s ease;
             animation: slideIn 0.5s ease;
+            box-shadow: 0 0 15px rgba(255, 49, 49, 0.4);
         }
 
         @keyframes slideIn {
@@ -140,17 +177,29 @@
 
         .lesson:hover {
             transform: translateX(10px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 0 25px rgba(255, 49, 49, 0.7);
         }
 
         .lesson.current {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            animation: pulse 2s infinite;
+            border-color: #00ffff;
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.8);
+            animation: currentPulse 1.5s infinite;
         }
 
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.02); }
+        @keyframes currentPulse {
+            0%, 100% { box-shadow: 0 0 25px rgba(0, 255, 255, 0.8); }
+            50% { box-shadow: 0 0 35px rgba(0, 255, 255, 1); }
+        }
+
+        .lesson.next {
+            border-color: #39ff14;
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.6);
+            border-style: dashed;
+        }
+
+        .lesson.past {
+            opacity: 0.4;
+            filter: grayscale(70%);
         }
 
         .lesson-info {
@@ -159,48 +208,69 @@
 
         .lesson-time {
             font-size: 0.9em;
-            opacity: 0.9;
+            color: #ff00ff;
+            text-shadow: 0 0 5px #ff00ff;
             margin-bottom: 5px;
         }
 
         .lesson-name {
             font-size: 1.3em;
             font-weight: bold;
+            color: #fff;
             margin-bottom: 5px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
         }
 
         .lesson-room {
             font-size: 0.9em;
-            opacity: 0.85;
+            color: #39ff14;
+            text-shadow: 0 0 5px #39ff14;
+        }
+
+        .lesson-status {
+            font-size: 0.8em;
+            background: rgba(255, 0, 255, 0.3);
+            padding: 4px 10px;
+            border-radius: 10px;
+            margin-top: 5px;
+            display: inline-block;
+            color: #fff;
+            border: 1px solid #ff00ff;
         }
 
         .edit-btn {
-            background: rgba(255, 255, 255, 0.3);
-            border: none;
+            background: transparent;
+            border: 2px solid #ff3131;
             padding: 8px 16px;
             border-radius: 10px;
-            color: white;
+            color: #ff3131;
             cursor: pointer;
-            transition: background 0.3s ease;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 5px #ff3131;
         }
 
         .edit-btn:hover {
-            background: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 49, 49, 0.3);
+            box-shadow: 0 0 15px rgba(255, 49, 49, 0.6);
         }
 
         .add-btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border: none;
+            background: transparent;
+            border: 2px solid #00ffff;
             padding: 15px 30px;
             border-radius: 15px;
-            color: white;
+            color: #00ffff;
             cursor: pointer;
             font-size: 1.1em;
             margin-top: 20px;
-            transition: transform 0.2s ease;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 10px #00ffff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
         }
 
         .add-btn:hover {
+            background: rgba(0, 255, 255, 0.2);
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.8);
             transform: scale(1.05);
         }
 
@@ -211,7 +281,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.7);
+            background: rgba(0, 0, 0, 0.9);
             justify-content: center;
             align-items: center;
             z-index: 1000;
@@ -222,35 +292,35 @@
         }
 
         .modal-content {
-            background: white;
+            background: #0a0a0a;
+            border: 2px solid #ff00ff;
             padding: 30px;
             border-radius: 20px;
             max-width: 400px;
             width: 90%;
-        }
-
-        body.dark-mode .modal-content {
-            background: #2a2a3e;
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.6);
         }
 
         .modal-content h2 {
             margin-bottom: 20px;
-            color: #667eea;
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff;
         }
 
         .modal-content input {
             width: 100%;
             padding: 12px;
             margin-bottom: 15px;
-            border: 2px solid #ddd;
+            border: 2px solid #ff00ff;
             border-radius: 10px;
             font-size: 1em;
+            background: #0a0a0a;
+            color: #fff;
         }
 
-        body.dark-mode .modal-content input {
-            background: #1a1a2e;
-            border-color: #764ba2;
-            color: white;
+        .modal-content input:focus {
+            outline: none;
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.6);
         }
 
         .modal-buttons {
@@ -261,20 +331,33 @@
 
         .modal-buttons button {
             padding: 10px 20px;
-            border: none;
+            border: 2px solid;
             border-radius: 10px;
             cursor: pointer;
             font-size: 1em;
+            background: transparent;
         }
 
         .save-btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            border-color: #39ff14;
+            color: #39ff14;
+            text-shadow: 0 0 5px #39ff14;
+        }
+
+        .save-btn:hover {
+            background: rgba(57, 255, 20, 0.3);
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.6);
         }
 
         .cancel-btn {
-            background: #ddd;
-            color: #333;
+            border-color: #ff3131;
+            color: #ff3131;
+            text-shadow: 0 0 5px #ff3131;
+        }
+
+        .cancel-btn:hover {
+            background: rgba(255, 49, 49, 0.3);
+            box-shadow: 0 0 15px rgba(255, 49, 49, 0.6);
         }
 
         @media (max-width: 600px) {
@@ -290,8 +373,13 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>📚 Моё Расписание</h1>
+            <h1>⚡ НЕОНОВОЕ РАСПИСАНИЕ</h1>
             <button class="theme-toggle" onclick="toggleTheme()">🌙 Тёмная тема</button>
+        </div>
+
+        <div class="status-bar" id="statusBar" style="display: none;">
+            <div class="current-lesson" id="currentLessonText"></div>
+            <div class="timer" id="timerText"></div>
         </div>
 
         <div class="days" id="days"></div>
@@ -313,9 +401,11 @@
     </div>
 
     <script>
-        const daysOfWeek = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
-        let currentDay = 0;
+        const daysOfWeek = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
+        let currentDay = new Date().getDay() - 1;
+        if (currentDay < 0) currentDay = 6;
         let schedule = JSON.parse(localStorage.getItem('schedule')) || {};
+        let updateInterval;
 
         if (Object.keys(schedule).length === 0) {
             schedule = {
@@ -340,17 +430,79 @@
                     { name: 'Информатика', time: '08:30 - 09:15', room: '501' },
                     { name: 'Физкультура', time: '09:25 - 10:10', room: 'Спортзал' }
                 ],
-                5: []
+                5: [],
+                6: []
             };
+        }
+
+        function parseTime(timeStr) {
+            const match = timeStr.match(/(\d{2}):(\d{2})\s*-\s*(\d{2}):(\d{2})/);
+            if (!match) return null;
+            return {
+                start: parseInt(match[1]) * 60 + parseInt(match[2]),
+                end: parseInt(match[3]) * 60 + parseInt(match[4])
+            };
+        }
+
+        function getCurrentTimeInMinutes() {
+            const now = new Date();
+            return now.getHours() * 60 + now.getMinutes();
+        }
+
+        function updateStatusBar() {
+            const dayLessons = schedule[currentDay] || [];
+            const currentTime = getCurrentTimeInMinutes();
+            const statusBar = document.getElementById('statusBar');
+            const currentLessonText = document.getElementById('currentLessonText');
+            const timerText = document.getElementById('timerText');
+
+            let currentLesson = null;
+            let nextLesson = null;
+
+            for (let lesson of dayLessons) {
+                const times = parseTime(lesson.time);
+                if (!times) continue;
+
+                if (currentTime >= times.start && currentTime < times.end) {
+                    currentLesson = lesson;
+                    const remaining = times.end - currentTime;
+                    const hours = Math.floor(remaining / 60);
+                    const minutes = remaining % 60;
+                    timerText.textContent = `Осталось: ${hours > 0 ? hours + ' ч ' : ''}${minutes} мин`;
+                    break;
+                } else if (currentTime < times.start && !nextLesson) {
+                    nextLesson = lesson;
+                }
+            }
+
+            if (currentLesson) {
+                statusBar.style.display = 'block';
+                currentLessonText.textContent = `⚡ Сейчас: ${currentLesson.name}`;
+            } else if (nextLesson) {
+                const times = parseTime(nextLesson.time);
+                const until = times.start - currentTime;
+                const hours = Math.floor(until / 60);
+                const minutes = until % 60;
+                statusBar.style.display = 'block';
+                currentLessonText.textContent = `⏰ Следующий: ${nextLesson.name}`;
+                timerText.textContent = `Начнётся через: ${hours > 0 ? hours + ' ч ' : ''}${minutes} мин`;
+            } else {
+                statusBar.style.display = 'none';
+            }
         }
 
         function initDays() {
             const daysContainer = document.getElementById('days');
             daysContainer.innerHTML = '';
-            daysOfWeek.forEach((day, index) => {
+            const today = new Date().getDay() - 1;
+            const todayIndex = today < 0 ? 6 : today;
+
+            daysOfWeek.slice(0, 6).forEach((day, index) => {
                 const btn = document.createElement('button');
-                btn.className = 'day-btn' + (index === currentDay ? ' active' : '');
-                btn.textContent = day;
+                btn.className = 'day-btn';
+                if (index === currentDay) btn.classList.add('active');
+                if (index === todayIndex) btn.classList.add('today');
+                btn.textContent = day + (index === todayIndex ? ' (сегодня)' : '');
                 btn.onclick = () => selectDay(index);
                 daysContainer.appendChild(btn);
             });
@@ -360,6 +512,7 @@
             currentDay = dayIndex;
             initDays();
             renderSchedule();
+            updateStatusBar();
         }
 
         function renderSchedule() {
@@ -367,6 +520,7 @@
             scheduleContainer.innerHTML = '';
             
             const dayLessons = schedule[currentDay] || [];
+            const currentTime = getCurrentTimeInMinutes();
             
             if (dayLessons.length === 0) {
                 scheduleContainer.innerHTML = '<p style="text-align: center; padding: 40px; opacity: 0.6;">Нет уроков в этот день 🎉</p>';
@@ -374,13 +528,36 @@
             }
 
             dayLessons.forEach((lesson, index) => {
+                const times = parseTime(lesson.time);
+                let statusClass = '';
+                let statusText = '';
+
+                if (times) {
+                    if (currentTime >= times.start && currentTime < times.end) {
+                        statusClass = 'current';
+                        statusText = '⚡ Идёт сейчас';
+                    } else if (currentTime < times.start) {
+                        if (!dayLessons.slice(0, index).some(l => {
+                            const t = parseTime(l.time);
+                            return t && currentTime < t.start;
+                        })) {
+                            statusClass = 'next';
+                            statusText = '⏳ Следующий';
+                        }
+                    } else {
+                        statusClass = 'past';
+                        statusText = '✓ Завершён';
+                    }
+                }
+
                 const lessonDiv = document.createElement('div');
-                lessonDiv.className = 'lesson';
+                lessonDiv.className = 'lesson ' + statusClass;
                 lessonDiv.innerHTML = `
                     <div class="lesson-info">
                         <div class="lesson-time">🕐 ${lesson.time}</div>
                         <div class="lesson-name">${lesson.name}</div>
                         <div class="lesson-room">📍 Кабинет ${lesson.room}</div>
+                        ${statusText ? `<div class="lesson-status">${statusText}</div>` : ''}
                     </div>
                     <button class="edit-btn" onclick="deleteLesson(${index})">🗑️</button>
                 `;
@@ -424,6 +601,7 @@
             localStorage.setItem('schedule', JSON.stringify(schedule));
             closeModal();
             renderSchedule();
+            updateStatusBar();
         }
 
         function deleteLesson(index) {
@@ -431,6 +609,7 @@
                 schedule[currentDay].splice(index, 1);
                 localStorage.setItem('schedule', JSON.stringify(schedule));
                 renderSchedule();
+                updateStatusBar();
             }
         }
 
@@ -441,6 +620,11 @@
 
         initDays();
         renderSchedule();
+        updateStatusBar();
+        updateInterval = setInterval(() => {
+            renderSchedule();
+            updateStatusBar();
+        }, 30000);
     </script>
 
     <script>
