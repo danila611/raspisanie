@@ -9,12 +9,17 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="apple-touch-icon" href="icon-512.png">
+    
+    <!-- Подключаем киберпанк-шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
@@ -24,6 +29,7 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
+            font-family: 'Rajdhani', sans-serif;
         }
 
         .container {
@@ -48,12 +54,16 @@
         }
 
         h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
             font-size: 2em;
             color: #00ffff;
             text-shadow: 0 0 10px #00ffff,
                          0 0 20px #00ffff,
                          0 0 30px #00ffff;
             animation: neonFlicker 2s infinite alternate;
+            letter-spacing: 3px;
+            text-transform: uppercase;
         }
 
         @keyframes neonFlicker {
@@ -62,6 +72,8 @@
         }
 
         .theme-toggle {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
             background: transparent;
             border: 2px solid #39ff14;
             padding: 12px 24px;
@@ -72,6 +84,7 @@
             text-shadow: 0 0 10px #39ff14;
             box-shadow: 0 0 15px rgba(57, 255, 20, 0.5);
             transition: all 0.3s ease;
+            letter-spacing: 2px;
         }
 
         .theme-toggle:hover {
@@ -97,17 +110,21 @@
         }
 
         .status-bar .current-lesson {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
             font-size: 1.3em;
-            font-weight: bold;
             color: #00ffff;
             text-shadow: 0 0 10px #00ffff;
             margin-bottom: 5px;
+            letter-spacing: 2px;
         }
 
         .status-bar .timer {
-            font-size: 1.1em;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.3em;
             color: #39ff14;
             text-shadow: 0 0 10px #39ff14;
+            letter-spacing: 1px;
         }
 
         .days {
@@ -119,16 +136,19 @@
         }
 
         .day-btn {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
             padding: 12px 20px;
             border: 2px solid #ff00ff;
             background: transparent;
             border-radius: 15px;
             cursor: pointer;
-            font-size: 0.95em;
+            font-size: 0.9em;
             transition: all 0.3s ease;
             white-space: nowrap;
             color: #ff00ff;
             text-shadow: 0 0 5px #ff00ff;
+            letter-spacing: 1px;
         }
 
         .day-btn.active {
@@ -207,38 +227,50 @@
         }
 
         .lesson-time {
-            font-size: 0.9em;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.1em;
             color: #ff00ff;
             text-shadow: 0 0 5px #ff00ff;
             margin-bottom: 5px;
+            letter-spacing: 1px;
         }
 
         .lesson-name {
-            font-size: 1.3em;
-            font-weight: bold;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 1.5em;
             color: #fff;
             margin-bottom: 5px;
             text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            letter-spacing: 1px;
         }
 
         .lesson-room {
-            font-size: 0.9em;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1em;
             color: #39ff14;
             text-shadow: 0 0 5px #39ff14;
+            letter-spacing: 1px;
         }
 
         .lesson-status {
-            font-size: 0.8em;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 0.75em;
             background: rgba(255, 0, 255, 0.3);
             padding: 4px 10px;
             border-radius: 10px;
-            margin-top: 5px;
+            margin-top: 8px;
             display: inline-block;
             color: #fff;
             border: 1px solid #ff00ff;
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
 
         .edit-btn {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
             background: transparent;
             border: 2px solid #ff3131;
             padding: 8px 16px;
@@ -247,6 +279,7 @@
             cursor: pointer;
             transition: all 0.3s ease;
             text-shadow: 0 0 5px #ff3131;
+            letter-spacing: 1px;
         }
 
         .edit-btn:hover {
@@ -255,6 +288,8 @@
         }
 
         .add-btn {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
             background: transparent;
             border: 2px solid #00ffff;
             padding: 15px 30px;
@@ -266,6 +301,8 @@
             transition: all 0.3s ease;
             text-shadow: 0 0 10px #00ffff;
             box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
 
         .add-btn:hover {
@@ -302,20 +339,31 @@
         }
 
         .modal-content h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
             margin-bottom: 20px;
             color: #00ffff;
             text-shadow: 0 0 10px #00ffff;
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
 
         .modal-content input {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 500;
             width: 100%;
             padding: 12px;
             margin-bottom: 15px;
             border: 2px solid #ff00ff;
             border-radius: 10px;
-            font-size: 1em;
+            font-size: 1.1em;
             background: #0a0a0a;
             color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .modal-content input::placeholder {
+            color: rgba(255, 0, 255, 0.5);
         }
 
         .modal-content input:focus {
@@ -330,12 +378,15 @@
         }
 
         .modal-buttons button {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
             padding: 10px 20px;
             border: 2px solid;
             border-radius: 10px;
             cursor: pointer;
-            font-size: 1em;
+            font-size: 0.9em;
             background: transparent;
+            letter-spacing: 1px;
         }
 
         .save-btn {
@@ -362,10 +413,14 @@
 
         @media (max-width: 600px) {
             h1 {
-                font-size: 1.5em;
+                font-size: 1.4em;
+                letter-spacing: 2px;
             }
             .lesson-name {
-                font-size: 1.1em;
+                font-size: 1.2em;
+            }
+            .day-btn {
+                font-size: 0.8em;
             }
         }
     </style>
@@ -374,7 +429,7 @@
     <div class="container">
         <div class="header">
             <h1>⚡ НЕОНОВОЕ РАСПИСАНИЕ</h1>
-            <button class="theme-toggle" onclick="toggleTheme()">🌙 Тёмная тема</button>
+            <button class="theme-toggle" onclick="toggleTheme()">🌙 ТЁМНАЯ</button>
         </div>
 
         <div class="status-bar" id="statusBar" style="display: none;">
@@ -384,24 +439,24 @@
 
         <div class="days" id="days"></div>
         <div class="schedule" id="schedule"></div>
-        <button class="add-btn" onclick="openModal()">+ Добавить урок</button>
+        <button class="add-btn" onclick="openModal()">+ ДОБАВИТЬ УРОК</button>
     </div>
 
     <div class="modal" id="modal">
         <div class="modal-content">
-            <h2>Добавить урок</h2>
-            <input type="text" id="lessonName" placeholder="Название предмета">
-            <input type="text" id="lessonTime" placeholder="Время (например, 08:30 - 09:15)">
-            <input type="text" id="lessonRoom" placeholder="Кабинет">
+            <h2>Новый урок</h2>
+            <input type="text" id="lessonName" placeholder="НАЗВАНИЕ ПРЕДМЕТА">
+            <input type="text" id="lessonTime" placeholder="ВРЕМЯ (08:30 - 09:15)">
+            <input type="text" id="lessonRoom" placeholder="КАБИНЕТ">
             <div class="modal-buttons">
-                <button class="cancel-btn" onclick="closeModal()">Отмена</button>
-                <button class="save-btn" onclick="saveLesson()">Сохранить</button>
+                <button class="cancel-btn" onclick="closeModal()">ОТМЕНА</button>
+                <button class="save-btn" onclick="saveLesson()">СОХРАНИТЬ</button>
             </div>
         </div>
     </div>
 
     <script>
-        const daysOfWeek = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
+        const daysOfWeek = ['ПОНЕДЕЛЬНИК', 'ВТОРНИК', 'СРЕДА', 'ЧЕТВЕРГ', 'ПЯТНИЦА', 'СУББОТА', 'ВОСКРЕСЕНЬЕ'];
         let currentDay = new Date().getDay() - 1;
         if (currentDay < 0) currentDay = 6;
         let schedule = JSON.parse(localStorage.getItem('schedule')) || {};
@@ -468,7 +523,7 @@
                     const remaining = times.end - currentTime;
                     const hours = Math.floor(remaining / 60);
                     const minutes = remaining % 60;
-                    timerText.textContent = `Осталось: ${hours > 0 ? hours + ' ч ' : ''}${minutes} мин`;
+                    timerText.textContent = `ОСТАЛОСЬ: ${hours > 0 ? hours + ' Ч ' : ''}${minutes} МИН`;
                     break;
                 } else if (currentTime < times.start && !nextLesson) {
                     nextLesson = lesson;
@@ -477,15 +532,15 @@
 
             if (currentLesson) {
                 statusBar.style.display = 'block';
-                currentLessonText.textContent = `⚡ Сейчас: ${currentLesson.name}`;
+                currentLessonText.textContent = `⚡ СЕЙЧАС: ${currentLesson.name.toUpperCase()}`;
             } else if (nextLesson) {
                 const times = parseTime(nextLesson.time);
                 const until = times.start - currentTime;
                 const hours = Math.floor(until / 60);
                 const minutes = until % 60;
                 statusBar.style.display = 'block';
-                currentLessonText.textContent = `⏰ Следующий: ${nextLesson.name}`;
-                timerText.textContent = `Начнётся через: ${hours > 0 ? hours + ' ч ' : ''}${minutes} мин`;
+                currentLessonText.textContent = `⏰ СЛЕДУЮЩИЙ: ${nextLesson.name.toUpperCase()}`;
+                timerText.textContent = `НАЧНЁТСЯ ЧЕРЕЗ: ${hours > 0 ? hours + ' Ч ' : ''}${minutes} МИН`;
             } else {
                 statusBar.style.display = 'none';
             }
@@ -502,7 +557,7 @@
                 btn.className = 'day-btn';
                 if (index === currentDay) btn.classList.add('active');
                 if (index === todayIndex) btn.classList.add('today');
-                btn.textContent = day + (index === todayIndex ? ' (сегодня)' : '');
+                btn.textContent = day + (index === todayIndex ? ' ★' : '');
                 btn.onclick = () => selectDay(index);
                 daysContainer.appendChild(btn);
             });
@@ -523,7 +578,7 @@
             const currentTime = getCurrentTimeInMinutes();
             
             if (dayLessons.length === 0) {
-                scheduleContainer.innerHTML = '<p style="text-align: center; padding: 40px; opacity: 0.6;">Нет уроков в этот день 🎉</p>';
+                scheduleContainer.innerHTML = '<p style="text-align: center; padding: 40px; opacity: 0.6; font-family: \'Orbitron\'; letter-spacing: 2px;">НЕТ УРОКОВ В ЭТОТ ДЕНЬ 🎉</p>';
                 return;
             }
 
@@ -535,18 +590,18 @@
                 if (times) {
                     if (currentTime >= times.start && currentTime < times.end) {
                         statusClass = 'current';
-                        statusText = '⚡ Идёт сейчас';
+                        statusText = '⚡ ИДЁТ СЕЙЧАС';
                     } else if (currentTime < times.start) {
                         if (!dayLessons.slice(0, index).some(l => {
                             const t = parseTime(l.time);
                             return t && currentTime < t.start;
                         })) {
                             statusClass = 'next';
-                            statusText = '⏳ Следующий';
+                            statusText = '⏳ СЛЕДУЮЩИЙ';
                         }
                     } else {
                         statusClass = 'past';
-                        statusText = '✓ Завершён';
+                        statusText = '✓ ЗАВЕРШЁН';
                     }
                 }
 
@@ -556,7 +611,7 @@
                     <div class="lesson-info">
                         <div class="lesson-time">🕐 ${lesson.time}</div>
                         <div class="lesson-name">${lesson.name}</div>
-                        <div class="lesson-room">📍 Кабинет ${lesson.room}</div>
+                        <div class="lesson-room">📍 КАБИНЕТ ${lesson.room}</div>
                         ${statusText ? `<div class="lesson-status">${statusText}</div>` : ''}
                     </div>
                     <button class="edit-btn" onclick="deleteLesson(${index})">🗑️</button>
@@ -568,7 +623,7 @@
         function toggleTheme() {
             document.body.classList.toggle('dark-mode');
             const btn = document.querySelector('.theme-toggle');
-            btn.textContent = document.body.classList.contains('dark-mode') ? '☀️ Светлая тема' : '🌙 Тёмная тема';
+            btn.textContent = document.body.classList.contains('dark-mode') ? '☀️ СВЕТЛАЯ' : '🌙 ТЁМНАЯ';
             localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
         }
 
@@ -589,7 +644,7 @@
             const room = document.getElementById('lessonRoom').value;
 
             if (!name || !time || !room) {
-                alert('Заполни все поля!');
+                alert('ЗАПОЛНИ ВСЕ ПОЛЯ!');
                 return;
             }
 
@@ -615,7 +670,7 @@
 
         if (localStorage.getItem('theme') === 'dark') {
             document.body.classList.add('dark-mode');
-            document.querySelector('.theme-toggle').textContent = '☀️ Светлая тема';
+            document.querySelector('.theme-toggle').textContent = '☀️ СВЕТЛАЯ';
         }
 
         initDays();
